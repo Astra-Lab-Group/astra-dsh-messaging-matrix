@@ -109,6 +109,11 @@ export class MatrixAdapter implements PlatformAdapter {
     return this.#since
   }
 
+  /** Resume from a persisted sync token after a restart. */
+  rememberSince(token: string | undefined): void {
+    this.#since = token
+  }
+
   async send(roomId: string, text: string): Promise<void> {
     const txnId = `ah-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
     await this.#request(
