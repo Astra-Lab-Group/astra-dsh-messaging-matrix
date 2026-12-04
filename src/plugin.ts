@@ -5,7 +5,7 @@ import {
   dispatchOnce,
   hostPort,
   type HostLike,
-} from 'astra-dsh-messaging-core'
+} from '@astra-lab-group/astra-dsh-messaging-core'
 import { MatrixAdapter } from './matrix.js'
 
 export interface ContextLike {

@@ -6,7 +6,7 @@
  * Nothing here keeps a session; the Protocol Host owns that.
  */
 
-import type { InboundMessage, PlatformAdapter } from 'astra-dsh-messaging-core'
+import type { InboundMessage, PlatformAdapter } from '@astra-lab-group/astra-dsh-messaging-core'
 
 export interface MatrixOptions {
   /** Homeserver base URL, e.g. https://matrix.org */
