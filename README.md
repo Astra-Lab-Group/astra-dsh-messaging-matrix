@@ -1,17 +1,34 @@
-# astra-dsh-messaging-matrix
-
-The Matrix adapter for Astra Harness messaging: Client-Server API over an HTTP `/sync` loop, one of the platform adapters
-that feed `astra-dsh-messaging-core` and ship its outbound messages back. Official channel
-only — personal-account automation does not enter the distribution.
-
-The credential comes from `MATRIX_ACCESS_TOKEN` in the environment; a missing token fails the adapter's
-load with a named error rather than starting a half-configured bot. Real-connection
-verification is part of the contract and is currently **not verified**.
-
-Toolchain: `guix shell -m ../astra-harness/.guix/manifest.scm`. Contract: `docs/design/main.md`.
-
+---
+description: "The Matrix adapter for Astra Harness messaging: the Client-Server API over an HTTP /sync loop."
+kind: "package-reference"
 ---
 
-## 中文摘要
+# astra-dsh-messaging-matrix
 
-Astra Harness 消息的 Matrix 适配器：Client-Server API，走 HTTP `/sync` 循环，向 `astra-dsh-messaging-core` 送入事件并带回其出站消息。只走官方渠道，个人账号自动化不进入分发。凭据取自环境变量 `MATRIX_ACCESS_TOKEN`；缺失时以具名错误让适配器加载失败，而不是启动一个半配置的 bot。真实连接验证属于契约的一部分，目前**尚未验证**。
+English | [中文](README.zh.md)
+
+## Summary
+
+The Matrix adapter for Astra Harness messaging: Client-Server API over an HTTP `/sync` loop, one of the platform adapters that feed `astra-dsh-messaging-core` and ship its outbound messages back. Official channel only — personal-account automation does not enter the distribution.
+
+The credential comes from `MATRIX_ACCESS_TOKEN` in the environment; a missing token fails the adapter's load with a named error rather than starting a half-configured bot. Real-connection verification is part of the contract and is currently **not verified**.
+
+The toolchain is the distribution manifest: `guix shell -m ../astra-harness/.guix/manifest.scm`.
+
+See `docs/design/` for the contract (English and Chinese).
+
+## Table of Contents
+
+## Dev Note
+
+Build and test with the repository's standard workflow (`pnpm run build`, `pnpm run test`); see `AGENTS.md` for the loop.
+
+## Model Experience
+
+This package defines no model-facing surface: it moves messages between the platform and the harness, and the model sees them only as the conversation they become.
+
+## Known Limitations and Deferred Work
+
+- **Real-connection verification is not performed** — the suite runs against a local mock; nothing has been sent to the real platform.
+- **Official channel only** — personal-account automation is out of scope by policy.
+- **The credential comes from the environment** — a missing token fails the load with a named error, and the token is never logged.
